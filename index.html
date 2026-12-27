@@ -32,6 +32,7 @@ button:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#swap.hint,#spit.hint{animation:none;outline:5px solid #ffd23f}}
 #pick{position:absolute;inset:0;z-index:10;background:#ffd23f;display:flex;flex-direction:column;gap:12px;padding:14px 16px 20px}#pick[hidden]{display:none}
 #top{display:flex;align-items:center;gap:12px}
+#ver{flex:0 0 clamp(52px,9vmin,76px);max-width:none;height:48px;padding:0;background:none;box-shadow:none;font-size:13px;line-height:1.1;opacity:.75}#ver.busy{opacity:1}
 #pick h2{margin:0;flex:1;text-align:center;font-size:clamp(20px,4.4vmin,40px);line-height:1.05}
 #moon{flex:0 0 clamp(52px,9vmin,76px);height:clamp(48px,8vmin,68px);max-width:none;padding:0;border-radius:18px;--b:#2b2f77;--s:#14174a}#moon svg{width:70%;max-height:86%}
 #pick.night{background:#1f2463;color:#fff}.night #who button{--b:#2f3690;--s:#0f1240;color:#fff}.night #moon{--b:#ffd23f;--s:#c98f00}
@@ -113,7 +114,7 @@ addEventListener('error',problem)
 <div id="side"><div id="score" aria-live="polite" aria-label="Stars won"><svg viewBox="0 0 24 24"><path d="M12 1.500l3.200 6.800 7.300 1-5.300 5.200 1.300 7.400L12 18.300l-6.500 3.600 1.300-7.400L1.500 9.300l7.300-1z" fill="#ffc21a" stroke="#d98e00" stroke-width="1.500" stroke-linejoin="round"/></svg><span id="n">0</span></div>
 <div id="tools"><button id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#10332f"/><path class="w" d="M16 8q3 4 0 8M19 5q5 7 0 14" stroke="#10332f" stroke-width="2.200" fill="none" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="#e4263f" stroke-width="2.600" stroke-linecap="round"/></svg></button><button id="again" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.400-5.500" fill="none" stroke="#10332f" stroke-width="3" stroke-linecap="round"/><path d="M21 2.500v7h-7z" fill="#10332f"/></svg></button></div></div>
 </div>
-<div id="pick" role="dialog" aria-label="Choose who to brush"><div id="top"><h2>Whose teeth shall we brush?</h2><button id="moon" aria-pressed="false" aria-label="Bedtime brushing, two minutes"><svg viewBox="0 0 48 48"><path d="M30 5a20 20 0 1 0 13 28A17 17 0 0 1 30 5z" fill="#fff3b8"/><path d="M38 8l1.800 4.200L44 14l-4.200 1.800L38 20l-1.800-4.200L32 14l4.200-1.800z" fill="#fff"/></svg></button></div><div id="who"></div><div id="shelf" role="group" aria-label="Treasures found"></div></div>
+<div id="pick" role="dialog" aria-label="Choose who to brush"><div id="top"><button id="ver" aria-label="Version. Tap five times to get the newest one.">v1.0.0</button><h2>Whose teeth shall we brush?</h2><button id="moon" aria-pressed="false" aria-label="Bedtime brushing, two minutes"><svg viewBox="0 0 48 48"><path d="M30 5a20 20 0 1 0 13 28A17 17 0 0 1 30 5z" fill="#fff3b8"/><path d="M38 8l1.800 4.200L44 14l-4.200 1.800L38 20l-1.800-4.200L32 14l4.200-1.800z" fill="#fff"/></svg></button></div><div id="who"></div><div id="shelf" role="group" aria-label="Treasures found"></div></div>
 <script>
 requestAnimationFrame(()=>requestAnimationFrame(()=>{
  if(failed)return;
@@ -192,7 +193,7 @@ async function say(t){if(document.hidden||!soundOn)return;hush();const me=turn;
  wake();if(!ac)return;const k=voiceKey(t);if(!voice.list[k]){console.warn('No recording for',k);return}
  let b;try{b=await voiceLine(k)}catch{return}if(me!==turn||document.hidden||!soundOn)return;
  const q=ac.createBufferSource(),v=ac.createGain();v.gain.value=bed?.5:.7;q.buffer=b;q.connect(v).connect(ac.destination);q.start();
- const mine=speaking={stop(){try{if(document.hidden||leaving){v.disconnect();q.stop();return}v.gain.setTargetAtTime(0,ac.currentTime,.008);q.stop(ac.currentTime+.05)}catch{}}};q.onended=()=>{if(speaking===mine)speaking=null}}
+ const mine=speaking={number:/^\d+$/.test(t),stop(){try{if(document.hidden||leaving){v.disconnect();q.stop();return}v.gain.setTargetAtTime(0,ac.currentTime,.008);q.stop(ac.currentTime+.05)}catch{}}};q.onended=()=>{if(speaking===mine)speaking=null}}
 /* only if the recordings can't be loaded at all */
 function deviceSay(t){try{const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>/^en[-_]GB/i.test(v.lang));u.lang='en-GB';if(v.length)u.voice=v.find(x=>x.localService)||v[0];u.pitch=bed?.9:cur.talk;u.rate=bed?.85:.95;u.volume=bed?.7:.9;speechSynthesis.speak(u)}catch{}}
 function hush(){turn++;speaking?.stop();speaking=null;if(voiceGone)try{speechSynthesis.cancel()}catch{}}
@@ -397,7 +398,7 @@ function check(){sx.clearRect(0,0,sm.width,sm.height);sx.drawImage(mu,0,0,sm.wid
  if(!bed&&wasDirty&&!shots.length&&!queue.length&&!teeth.some(t=>t.dirty))win();
  const want=bed?0:dirt>.6?3:dirt>.45?2:dirt>.32?1:0;while(flies.length<want)flies.push({x:rnd()<.5?-20:W+20,y:rnd(H*.5),p:rnd(9),go:false});flies.forEach((f,i)=>f.go=i>=want)}
 /* one tooth at a time, so the numbers are said in order */
-function countTeeth(dt){cntT-=dt;if(!queue.length||cntT>0)return;const t=queue.shift();cntT=.42;t.glow=1;t.bop=1;sparkle(t,4);snd.ding(cnt);cnt++;if(!bed&&cnt<=20){say(String(cnt));bits.push({sh:'num',n:cnt,x:t.x+t.w/2,y:t.y+t.h/2,vx:0,vy:-60,r:H*.075,l:1,m:1,c:'#fff',g:0,s:0})}}
+function countTeeth(dt){cntT-=dt;if(!queue.length||cntT>0||(speaking?.number&&cntT>-.4))return;const t=queue.shift();cntT=.42;t.glow=1;t.bop=1;sparkle(t,4);snd.ding(cnt);cnt++;if(!bed&&cnt<=20){say(String(cnt));bits.push({sh:'num',n:cnt,x:t.x+t.w/2,y:t.y+t.h/2,vx:0,vy:-60,r:H*.075,l:1,m:1,c:'#fff',g:0,s:0})}}
 const nextParty=bagOf(['stars','piano','hearts','disco','bubbles']);
 function win(){wasDirty=false;mx.clearRect(0,0,W,H);dirt=0;happy=3.4;stars++;$('#n').textContent=stars;won.add(cur.n);keep();cnt=0;treat=true;sinceWin=0;$('#spit').classList.add('hint');teeth.forEach(t=>{t.dirty=false;t.glow=1.2});
  party={k:nextParty(),t:0,n:0};
@@ -591,6 +592,16 @@ function choose(i){if(!picking)return;hush();const same=started&&!night&&cur===C
 for(const b of who.children){b.addEventListener('pointerup',e=>{const q=document.elementFromPoint(e.clientX,e.clientY);if(q&&b.contains(q)){wake();setTimeout(()=>choose(+b.dataset.c),30)}});b.addEventListener('click',e=>{if(!e.detail)choose(+b.dataset.c)})}
 /* in bedtime mode a stray tap only wobbles the button; a second tap leaves */
 let asked=-9e9;
+/* five quick taps on the version number fetch the newest game; saved progress is never touched */
+{const ver=$('#ver'),name=ver.textContent;let taps=0,first=0,busy=false,back;
+ const note=(t,ms)=>{ver.textContent=t;ver.classList.add('busy');clearTimeout(back);if(ms)back=setTimeout(()=>{ver.textContent=name;ver.classList.remove('busy')},ms)};
+ async function newest(){busy=true;note('Checking…');const url=()=>'./?fresh='+Date.now(),stop=new AbortController(),late=setTimeout(()=>stop.abort(),12000);
+  try{const q=await fetch(url(),{cache:'reload',signal:stop.signal});if(!q.ok||!(await q.text()).includes('id="ver"'))throw 0;clearTimeout(late);
+   try{const w=await navigator.serviceWorker?.getRegistration();if(w)await waitFor(w.update(),4000)}catch{}
+   keep();try{sessionStorage.setItem('mucky-teeth-refreshed',name)}catch{}location.replace(url())}
+  catch{clearTimeout(late);busy=false;note('No internet',3000)}}
+ press(ver,()=>{if(busy)return;const n=performance.now();if(n-first>4000){taps=0;first=n}if(++taps>=5){taps=0;first=-9e9;newest()}});
+ try{const was=sessionStorage.getItem('mucky-teeth-refreshed');if(was){sessionStorage.removeItem('mucky-teeth-refreshed');note(was===name?name+' Newest':name+' Updated',6000)}if(location.search.includes('fresh='))history.replaceState(null,'',location.pathname)}catch{}}
 $('#swap').addEventListener('click',()=>{const b=$('#swap'),n=performance.now();if(bed&&!asleep&&n-asked>3000){asked=n;b.classList.add('hint');setTimeout(()=>b.classList.remove('hint'),3000);return}asked=-9e9;openPick()});
 /* keeps a copy so the game opens without the internet; the newest version is always tried first */
 if('serviceWorker'in navigator&&self===top&&(location.hostname.endsWith('github.io')||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});

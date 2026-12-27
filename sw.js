@@ -5,6 +5,8 @@ addEventListener('fetch',e=>{
  const u=new URL(e.request.url),font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname),
   voice=/voice-\w+-\d+\.bin$/.test(u.pathname);
  if(e.request.method!=='GET'||(!font&&u.origin!==location.origin))return;
+ // A requested refresh goes straight to the internet.
+ if(u.searchParams.has('fresh'))return;
  // The narrator file never changes under the same name, so the saved copy is always right.
  e.respondWith(font||voice?savedFirst(e.request):newestFirst(e.request));
 });
