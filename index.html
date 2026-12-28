@@ -9,7 +9,6 @@
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <style>@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url('baloo.woff') format('woff')}
 #ver[data-error]::after{display:block;content:"Save off";font-size:11px}
-#shelf .newGift{outline:3px solid white;background:#fff8}
 </style>
 <style>
 :root{color-scheme:light;--skin:#17a398;--choc:#4b2511;--mint:#d9f7ef;--ink:#10332f}
@@ -39,8 +38,6 @@ button:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
 #pick h2{margin:0;flex:1;text-align:center;font-size:clamp(20px,4.4vmin,40px);line-height:1.05}
 #moon{flex:0 0 clamp(52px,9vmin,76px);height:clamp(48px,8vmin,68px);max-width:none;padding:0;border-radius:18px;--b:#2b2f77;--s:#14174a}#moon svg{width:70%;max-height:86%}
 #pick.night{background:#1f2463;color:#fff}.night #who button{--b:#2f3690;--s:#0f1240;color:#fff}.night #moon{--b:#ffd23f;--s:#c98f00}
-#shelf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;height:clamp(52px,9vmin,84px);flex:none;background:#0002;border-radius:18px;padding:3px 4px}
-#shelf button{background:none;box-shadow:none;padding:0;max-width:none;max-height:none;border-radius:12px}#shelf .wear{background:#ffffffb0}.night #shelf .wear{background:#ffffff40}#shelf canvas{position:static;width:100%;height:100%;cursor:pointer}
 #who .here{outline:6px solid #fff}
 #track{display:none;position:relative;flex:1}#track i{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px}#track svg{width:100%;height:100%;display:block}#track .s{opacity:.28}#track .s.lit{opacity:1}#track #m{width:54px;height:54px}
 body.bed #muck{background:#14174a}body.bed #wash{background:#1f2463;color:#fff}body.bed #muck button{display:none}body.bed #track{display:block;min-height:74px}body.bed :is(#paste,#spit,#again){visibility:hidden}
@@ -51,7 +48,7 @@ body.bed #muck{background:#14174a}body.bed #wash{background:#1f2463;color:#fff}b
 #who span{flex:none;padding:6px 4px 7px}
 #who svg{position:absolute;right:8px;top:8px;width:clamp(32px,7vmin,60px);display:none}#who .won svg{display:block}
 @media(min-aspect-ratio:1/1){#who{grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr))}}
-@media(max-height:440px){#pick{padding:6px 14px 10px;gap:6px}#shelf{height:50px}#who{gap:10px}:is(#paste,#spit) svg{width:64px}#who span{padding:2px}}
+@media(max-height:440px){#pick{padding:6px 14px 10px;gap:6px}#who{gap:10px}:is(#paste,#spit) svg{width:64px}#who span{padding:2px}}
 #stage{position:relative;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 @media(min-aspect-ratio:1/1){
@@ -65,7 +62,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:gra
 @media(min-width:700px) and (max-aspect-ratio:1/1){.bar{gap:16px;padding:14px 16px 20px}button{max-width:184px;font-size:19px;padding:10px 6px 8px}button svg{width:92px}#side{flex-basis:116px}#score{font-size:36px}#score svg{width:40px;height:40px}}
 @media(max-height:440px) and (min-aspect-ratio:1/1){.bar button:not(#sound) span{display:none}.bar{padding-block:8px 12px}}
 
-#shelf{grid-template-rows:minmax(0,1fr)}#shelf button,#shelf canvas{min-height:0}#shelf canvas{display:block}
 .splash{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vmin,40px);flex-direction:column;background:radial-gradient(circle at 12% 18%,#ffffff6b 0 3vmin,transparent 3.2vmin),radial-gradient(circle at 87% 78%,#ffffff64 0 6vmin,transparent 6.2vmin),radial-gradient(circle at 92% 69%,#ffffff80 0 1.7vmin,transparent 1.9vmin),linear-gradient(160deg,#fff1a9,#ffd23f 72%);font:700 18px/1.1 "Baloo 2",system-ui,sans-serif;text-align:center;color:#10332f;padding:14px;box-sizing:border-box}
 .splash img{width:min(49vw,33vh,310px);aspect-ratio:1;border-radius:29%;border:6px solid white;box-shadow:0 8px 0 #c98f00;transform:rotate(-5deg)}
 .splash strong{display:block;font-size:clamp(34px,10vmin,76px);letter-spacing:-.045em;margin-bottom:4vmin;text-shadow:0 3px #fff9}
@@ -117,7 +113,7 @@ addEventListener('error',problem)
 <div id="side"><div id="score" aria-live="polite" aria-label="Stars won"><svg viewBox="0 0 24 24"><path d="M12 1.500l3.200 6.800 7.300 1-5.300 5.200 1.300 7.400L12 18.300l-6.500 3.600 1.300-7.400L1.500 9.300l7.300-1z" fill="#ffc21a" stroke="#d98e00" stroke-width="1.500" stroke-linejoin="round"/></svg><span id="n">0</span></div>
 <div id="tools"><button id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#10332f"/><path class="w" d="M16 8q3 4 0 8M19 5q5 7 0 14" stroke="#10332f" stroke-width="2.200" fill="none" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="#e4263f" stroke-width="2.600" stroke-linecap="round"/></svg></button><button id="again" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.400-5.500" fill="none" stroke="#10332f" stroke-width="3" stroke-linecap="round"/><path d="M21 2.500v7h-7z" fill="#10332f"/></svg></button></div></div>
 </div>
-<div id="pick" role="dialog" aria-label="Choose who to brush"><div id="top"><button id="ver" aria-label="Version. Tap five times to get the newest one.">v1.1.0</button><h2>Whose teeth shall we brush?</h2><button id="moon" aria-pressed="false" aria-label="Bedtime brushing, two minutes"><svg viewBox="0 0 48 48"><path d="M30 5a20 20 0 1 0 13 28A17 17 0 0 1 30 5z" fill="#fff3b8"/><path d="M38 8l1.800 4.200L44 14l-4.200 1.800L38 20l-1.800-4.200L32 14l4.200-1.800z" fill="#fff"/></svg></button></div><div id="who"></div><div id="shelf" role="group" aria-label="Treasures found"></div></div>
+<div id="pick" role="dialog" aria-label="Choose who to brush"><div id="top"><button id="ver" aria-label="Version. Tap five times to get the newest one.">v1.1.1</button><h2>Whose teeth shall we brush?</h2><button id="moon" aria-pressed="false" aria-label="Bedtime brushing, two minutes"><svg viewBox="0 0 48 48"><path d="M30 5a20 20 0 1 0 13 28A17 17 0 0 1 30 5z" fill="#fff3b8"/><path d="M38 8l1.800 4.200L44 14l-4.200 1.800L38 20l-1.800-4.200L32 14l4.200-1.800z" fill="#fff"/></svg></button></div><div id="who"></div></div>
 <script>
 requestAnimationFrame(()=>requestAnimationFrame(()=>{
  if(failed)return;
@@ -133,7 +129,7 @@ let act=null,gift=null,mon=null,auto=null,bed=null,face=null,party=null,treat=fa
 const queue=[];
 const KEY='mucky-teeth',save={stars:0,won:[],found:[],sound:true,hat:''};
 const giftKeys=['sock','fish','duck','spoon','pants','boot','carrot','crown'];
-let pendingSave=false,firstGift='';
+let pendingSave=false;
 function storageError(bad){const v=$('#ver');v.toggleAttribute('data-error',bad);v.title=bad?'Progress could not be saved on this device':''}
 try{
  const o=JSON.parse(localStorage.getItem(KEY)??'{}')||{};
@@ -372,7 +368,7 @@ function fire(btn){if(picking||bed)return;const s=stage.getBoundingClientRect(),
  launch(k,clamp(b.left+b.width/2-s.left,-20,W+20),clamp(b.top+b.height/2-s.top,-20,H+20));if(time-foodSaid>5){foodSaid=time;say(NAMES[k])}}
 for(const b of document.querySelectorAll('#muck [data-k]')){let iv,owner;
  const stop=()=>{clearInterval(iv);iv=0;b.classList.remove('on')};
- b.addEventListener('pointerdown',e=>{if(iv||palm(e))return;owner=e.pointerId;try{b.setPointerCapture(e.pointerId)}catch{}b.classList.add('on');fire(b);const begin=performance.now(),repeat=()=>{fire(b);iv=setTimeout(repeat,performance.now()-begin>3000?460:230)};iv=setTimeout(repeat,230)});
+ b.addEventListener('pointerdown',e=>{if(iv)return;owner=e.pointerId;try{b.setPointerCapture(e.pointerId)}catch{}b.classList.add('on');fire(b);const begin=performance.now(),repeat=()=>{fire(b);iv=setTimeout(repeat,performance.now()-begin>3000?460:230)};iv=setTimeout(repeat,230)});
  for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,e=>{if(e.pointerId===owner)stop()});addEventListener('blur',stop);$('#swap').addEventListener('click',stop);
  document.addEventListener('visibilitychange',stop);
  b.addEventListener('click',e=>{if(!e.detail)fire(b)})}
@@ -443,19 +439,19 @@ function releaseBrush(){
 addEventListener('blur',releaseBrush);
 document.addEventListener('visibilitychange',()=>{releaseBrush();last=performance.now();if(document.hidden)pauseLine()});
 
-function palm(e){return e.pointerType==='touch'&&Math.min(e.width,e.height)>55}
 function follow(id){const f=fingers.get(id);brush.id=id;brush.fx=f.x;brush.fy=f.y;brush.ox=brush.x-f.x;brush.oy=brush.y-f.y;f.t=performance.now();brush.used=true}
-cv.addEventListener('pointerdown',e=>{if(palm(e))return;const[x,y]=pos(e),old=fingers.get(brush.id);fingers.set(e.pointerId,{x,y,t:performance.now(),t0:performance.now(),d:0});touched();try{cv.setPointerCapture(e.pointerId)}catch{}
+cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e),old=fingers.get(brush.id);fingers.set(e.pointerId,{x,y,t:performance.now(),t0:performance.now(),d:0});touched();try{cv.setPointerCapture(e.pointerId)}catch{}
  if(bed){fingers.delete(e.pointerId);sparkleAt(x,y);return}
- if(hat&&Math.abs(x-W/2)<Math.max(24,H*.108)&&Math.abs(y-hatY())<Math.max(24,H*.09)){fingers.delete(e.pointerId);playHat();return}
+ if(hat&&Math.abs(x-W/2)<Math.max(24,H*.108)&&Math.abs(y-hatY())<Math.max(24,H*.09)){fingers.get(e.pointerId).hatTap=true;return}
  if(hitMonkey(x,y)){fingers.delete(e.pointerId);return}
  const tooth=toothAt(x,y);if(tooth&&tooth.v<.03)playTooth(tooth);
  if(y<M.y-H*.03){poke(x,y);if(old)return}
  if(!old)follow(e.pointerId)});
 cv.addEventListener('pointermove',e=>{const f=fingers.get(e.pointerId);if(!f)return;const[x,y]=pos(e),d=Math.hypot(x-f.x,y-f.y);if(d<1.5)return;f.x=x;f.y=y;f.d+=d;
+ if(f.d>14)auto=null;
  if(e.pointerId===brush.id){f.t=performance.now();brush.fx=x;brush.fy=y}
- else{const o=fingers.get(brush.id);if(!o||(f.d>14&&performance.now()-o.t>250))follow(e.pointerId)}});
-for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,e=>{const f=fingers.get(e.pointerId);if(f&&n==='pointerup'&&f.d<14&&performance.now()-f.t0<380)tapped(f.x,f.y);fingers.delete(e.pointerId);if(e.pointerId===brush.id){brush.id=null;const k=[...fingers.keys()].reverse().find(id=>fingers.get(id).d>14);if(k!==undefined)follow(k)}});
+ else{const o=fingers.get(brush.id);if(f.d>14&&(!o||performance.now()-o.t>150))follow(e.pointerId)}});
+for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,e=>{const f=fingers.get(e.pointerId);if(f&&n==='pointerup'&&f.d<14&&performance.now()-f.t0<380){if(f.hatTap)playHat();else tapped(f.x,f.y)}fingers.delete(e.pointerId);if(e.pointerId===brush.id){brush.id=null;const k=[...fingers.keys()].reverse().find(id=>fingers.get(id).d>14);if(k!==undefined)follow(k)}});
 function touched(){quiet=0;if(asleep&&!bed){asleep=false;snd.boing();wince=0;giggle=.6}}
 function toothAt(x,y){return teeth.find(t=>x>t.x-2&&x<t.x+t.w+2&&y>t.y-4&&y<t.y+t.h+4)}
 function playTooth(t){snd.note(teeth.indexOf(t));t.glow=.7;t.bop=1;bits.push({sh:'note',x:t.x+t.w/2,y:t.y+t.h*.4,vx:rnd(-30,30),vy:-110,r:tw*.2,l:.9,m:.9,c:'#ffd23f',g:0,s:2})}
@@ -523,7 +519,7 @@ function runAct(dt){if(!act)return;const a=act,cx=W/2,cy=M.y+M.h*.5;a.t+=dt;cons
   if(step(0,0))for(let i=0;i<8;i++)tone(rnd(220,420),rnd(420,700),.09,.12,'sine',i*.1);
   if(step(1,.9)){hiss(3000,.3,.5);tone(700*cur.p,160,.25,.25);if(!bed)say(['Ptooey!','Pah!','Splat!','Bleurgh!'][Math.random()*4|0]);foam.length=0;const c=cur.n==='Unicorn'?RAIN:cur.n==='Robot'?['#7f93a8','#2b3a48','#ffd35c']:cur.n==='Monster'?['#a8ecc0','#5fd598','#fff']:['#fff','#dff4ff','#ffd3e4'];
    for(let i=0;i<(calm?8:46);i++)bits.push({x:cx+rnd(-9,9),y:cy,vx:rnd(-W*.55,W*.55),vy:cur.n==='Shark'?rnd(-H*1.3,-H*.5):rnd(-H*.5,H*.5),r:rnd(4,tw*.16),l:1.2,m:1.2,c:c[i%c.length],g:H*.9});
-   if(!calm)shake=7;if(!bed&&(treat||Math.random()<.22)){treat=false;const k_=nextGift(x=>!found.has(x)||found.size>=GIFTS.length||Math.random()<.35);gift={k:k_,t:0};if(!found.has(k_))firstGift=k_;found.add(k_);keep()}}
+   if(!calm)shake=7;if(!bed&&(treat||Math.random()<.22)){treat=false;const k_=nextGift(x=>!found.has(x)||found.size>=GIFTS.length||Math.random()<.35);gift={k:k_,t:0};found.add(k_);keep()}}
   if(step(2,1.65))tone(300*cur.p+80,420*cur.p+80,.3,.12)}
  if(a.k==='sneeze'){if(step(0,0)){[0,.32].forEach(q=>tone(300*cur.p+80,520*cur.p+100,.22,.13,'sine',q))}
   if(step(1,.85)){hiss(4200,.45,.6);tone(500*cur.p,120,.3,.3,'sawtooth');say('Achoo!');if(!calm)shake=16;foam.length=0;flies.forEach(f=>{f.x+=rnd()<.5?-W:W});if(cur.n==='Robot')for(let i=0;i<9;i++)bits.push({sh:'nut',x:cx,y:M.y,vx:rnd(-W*.6,W*.6),vy:rnd(-H*.6,0),r:rnd(7,13),l:1.3,m:1.3,c:'#5b6e82',g:H,s:rnd(-9,9)});else spray(cx,M.y-H*.04,34,cur.n==='Unicorn'?'#ff9fd0':'#c9f0a0')}}
@@ -562,7 +558,6 @@ function drawGift(c,k,shadow){const F=(col,fn)=>{c.fillStyle=shadow||col;c.begin
  if(k==='boot'){R_('#e4263f',-26,-46,34,66,8);R_('#e4263f',-26,2,66,30,14);R_('#8f1638',-28,26,70,11,5);R_('#ffd23f',-28,-46,38,11,4)}
  if(k==='carrot'){L('#3f9b2a',[-4,-20],[-18,-50],[0,-34],[4,-54],[10,-32],[26,-46],[10,-18]);F('#ff8a2f',()=>{c.moveTo(-20,-18);c.quadraticCurveTo(0,-30,20,-18);c.quadraticCurveTo(14,26,0,48);c.quadraticCurveTo(-14,26,-20,-18)});R_('#d9691a',-14,-4,14,4,2);R_('#d9691a',2,10,10,4,2)}
  if(k==='crown'){L('#ffc21a',[-40,28],[-46,-24],[-20,2],[0,-38],[20,2],[46,-24],[40,28]);R_('#e79f12',-40,18,80,13,4);E('#e4263f',0,24,6,5);E('#7fd4ff',-24,24,5,4);E('#7fd4ff',24,24,5,4);E('#ff5c93',0,-38,6,6)}}
-/* the last treasure is worn as a hat; tapping the shelf swaps it */
 const HAT=.0024,hatY=()=>H*.078;
 function drawHat(c,t){
  if(!hat)return;
@@ -699,20 +694,16 @@ function frame(ts){requestAnimationFrame(frame);if(!W||picking||document.hidden)
   const q=tw*.1;ell(g,f.x-q*.8,f.y-q*.9,q*.95,q*.55,'#ffffffcc',.6+Math.sin(time*50)*.4);ell(g,f.x+q*.8,f.y-q*.9,q*.95,q*.55,'#ffffffcc',-.6-Math.sin(time*50)*.4);ell(g,f.x,f.y,q*1.1,q*.85,'#26262e');ell(g,f.x-q*.5,f.y-q*.2,q*.38,q*.38,'#fff');ell(g,f.x+q*.5,f.y-q*.2,q*.38,q*.38,'#fff');ell(g,f.x-q*.45,f.y-q*.15,q*.16,q*.16,'#000');ell(g,f.x+q*.45,f.y-q*.15,q*.16,q*.16,'#000')}
  runGift(dt);g.restore()}
 /* ---------- choosing a face ---------- */
-const pick=$('#pick'),who=$('#who'),bars=[$('#muck'),$('#wash'),stage],shelf=$('#shelf'),moon=$('#moon');let started=false,night=false;
+const pick=$('#pick'),who=$('#who'),bars=[$('#muck'),$('#wash'),stage],moon=$('#moon');let started=false,night=false;
 for(const k of CH)k.bag=bagOf(k.acts);
 who.innerHTML=CH.map((k,i)=>`<button data-c="${i}"><canvas></canvas><span>${k.n}</span><svg viewBox="0 0 24 24" aria-label="Star won"><path d="M12 1.500l3.200 6.800 7.300 1-5.300 5.200 1.300 7.400L12 18.300l-6.500 3.600 1.300-7.400L1.500 9.300l7.300-1z" fill="#ffc21a" stroke="#a86400" stroke-width="1.500" stroke-linejoin="round"/></svg></button>`).join('');
 function portraits(){if(!picking)return;const was=[W,H,M,teeth,teethPath,tw,cur];
  [...who.children].forEach((b,i)=>{const c=b.firstElementChild,d=Math.min(2,devicePixelRatio||1),w=b.clientWidth,h=b.clientHeight-b.querySelector('span').offsetHeight;if(w<20||h<20)return;
-  c.width=w*d;c.height=h*d;const q=c.getContext('2d');q.setTransform(d,0,0,d,0,0);W=w;H=h;cur=CH[i];shape();drawBg(q);eyes(q,won.has(cur.n),false,0,w/2,h*.6);drawHat(q,0);b.classList.toggle('won',won.has(cur.n));b.classList.toggle('here',started&&!night&&CH[i]===was[6])});
- [W,H,M,teeth,teethPath,tw,cur]=was;
- [...shelf.children].forEach((b,i)=>{const c=b.firstElementChild,d=Math.min(2,devicePixelRatio||1),w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;c.width=w*d;c.height=h*d;const q=c.getContext('2d'),z=Math.min(w,h)/112*d;q.setTransform(z,0,0,z,w*d/2,h*d/2);b.classList.toggle('wear',hat===GIFTS[i]);drawGift(q,GIFTS[i],found.has(GIFTS[i])?'':'#0000002b')})}
-shelf.innerHTML=GIFTS.map(k=>`<button data-g="${k}" aria-label="${k}"><canvas></canvas></button>`).join('');
-for(const b of shelf.children)press(b,()=>{const k=b.dataset.g;if(found.has(k)){hat=hat===k?'':k;keep();snd.boing();hush();say(hat?hatName(k):'Bye bye, '+k+'!',4);portraits()}else snd.honk();b.animate&&!calm&&b.animate([{transform:'rotate(0)'},{transform:'rotate(-14deg) scale(1.25)'},{transform:'rotate(12deg) scale(1.2)'},{transform:'rotate(0)'}],420)});
+  c.width=w*d;c.height=h*d;const q=c.getContext('2d');q.setTransform(d,0,0,d,0,0);W=w;H=h;cur=CH[i];shape();drawBg(q);eyes(q,won.has(cur.n),false,0,w/2,h*.6);b.classList.toggle('won',won.has(cur.n));b.classList.toggle('here',started&&!night&&CH[i]===was[6])});
+ [W,H,M,teeth,teethPath,tw,cur]=was;}
 function setNight(v){night=v;pick.classList.toggle('night',v);moon.setAttribute('aria-pressed',v);$('#pick h2').textContent=v?'Bedtime! Who’s brushing with you?':'Whose teeth shall we brush?';portraits()}
 press(moon,()=>{setNight(!night);if(night){snd.tune([12,9,7,4],.16,'sine');hush();say('Bedtime brushing!',5)}else snd.boing()});
 function openPick(){scene++;trick=hatTime=0;releaseBrush();if(bed){stopBed();started=false}if(gift){hat=gift.k;keep()}act=gift=mon=auto=party=face=null;asleep=false;shots.length=0;sinceWin=-1;hush();picking=true;brush.id=null;fingers.clear();if(scrubG)scrubG.gain.value=0;$('#swap').classList.remove('hint');pick.hidden=false;bars.forEach(b=>b.inert=true);setNight(false);
- if(firstGift){const tile=shelf.querySelector('[data-g="'+firstGift+'"]');firstGift='';tile.classList.add('newGift');setTimeout(()=>tile.classList.remove('newGift'),2700)}
 }
 function choose(i){if(!picking||pick.inert)return;if(!night||line?.priority!==5)hush();const same=started&&!night&&cur===CH[i];cur=CH[i];picking=false;pick.hidden=true;bars.forEach(b=>b.inert=false);quiet=0;nextTrick=time+rnd(5,9);surprise=rnd(10,16);
  if(same){layout();if(treat)$('#spit').classList.add('hint');if(!teeth.some(t=>t.dirty))sinceWin=0;giggle=1.1;cur.say();return}
