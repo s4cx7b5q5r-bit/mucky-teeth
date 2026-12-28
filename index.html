@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Mucky Teeth</title>
-<meta name="claude:search" content="A toothbrushing game for toddlers on a phone or tablet, for one or two players. Pick a monster, crocodile, bunny, shark, unicorn or robot, splat food on its teeth and scrub it off with a toothbrush. The characters burp, sneeze, chomp the brush and spit out silly treasures to collect and wear as hats. Has a food-flinging monkey and a two-minute bedtime brush-along.">
+<meta name="claude:search" content="A toothbrushing game for toddlers on a phone or tablet, for one or two players. Pick a monster, crocodile, bunny, shark, unicorn or robot, splat food on its teeth and scrub it off with a toothbrush. The characters burp, sneeze, chomp the brush and spit out silly treasures to collect. Has a food-flinging monkey and a two-minute bedtime brush-along.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mucky Teeth"><meta name="theme-color" content="#17a398">
 <meta name="robots" content="noindex,nofollow">
 <meta name="darkreader-lock"><meta name="color-scheme" content="light only">
@@ -113,7 +113,7 @@ addEventListener('error',problem)
 <div id="side"><div id="score" aria-live="polite" aria-label="Stars won"><svg viewBox="0 0 24 24"><path d="M12 1.500l3.200 6.800 7.300 1-5.300 5.200 1.300 7.400L12 18.300l-6.500 3.600 1.300-7.400L1.500 9.300l7.300-1z" fill="#ffc21a" stroke="#d98e00" stroke-width="1.500" stroke-linejoin="round"/></svg><span id="n">0</span></div>
 <div id="tools"><button id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#10332f"/><path class="w" d="M16 8q3 4 0 8M19 5q5 7 0 14" stroke="#10332f" stroke-width="2.200" fill="none" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="#e4263f" stroke-width="2.600" stroke-linecap="round"/></svg></button><button id="again" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.400-5.500" fill="none" stroke="#10332f" stroke-width="3" stroke-linecap="round"/><path d="M21 2.500v7h-7z" fill="#10332f"/></svg></button></div></div>
 </div>
-<div id="pick" role="dialog" aria-label="Choose who to brush"><div id="top"><button id="ver" aria-label="Version. Tap five times to get the newest one.">v1.1.1</button><h2>Whose teeth shall we brush?</h2><button id="moon" aria-pressed="false" aria-label="Bedtime brushing, two minutes"><svg viewBox="0 0 48 48"><path d="M30 5a20 20 0 1 0 13 28A17 17 0 0 1 30 5z" fill="#fff3b8"/><path d="M38 8l1.800 4.200L44 14l-4.200 1.800L38 20l-1.800-4.200L32 14l4.200-1.800z" fill="#fff"/></svg></button></div><div id="who"></div></div>
+<div id="pick" role="dialog" aria-label="Choose who to brush"><div id="top"><button id="ver" aria-label="Version. Tap five times to get the newest one.">v1.1.2</button><h2>Whose teeth shall we brush?</h2><button id="moon" aria-pressed="false" aria-label="Bedtime brushing, two minutes"><svg viewBox="0 0 48 48"><path d="M30 5a20 20 0 1 0 13 28A17 17 0 0 1 30 5z" fill="#fff3b8"/><path d="M38 8l1.800 4.200L44 14l-4.200 1.800L38 20l-1.800-4.200L32 14l4.200-1.800z" fill="#fff"/></svg></button></div><div id="who"></div></div>
 <script>
 requestAnimationFrame(()=>requestAnimationFrame(()=>{
  if(failed)return;
@@ -139,10 +139,9 @@ try{
  if(save.found.includes(o.hat))save.hat=o.hat;
 }catch{storageError(true)}
 stars=save.stars;
-const keep=()=>{save.stars=stars;save.won=[...won];save.found=[...found];save.sound=soundOn;save.hat=hat;try{localStorage.setItem(KEY,JSON.stringify(save));pendingSave=false}catch{pendingSave=true}storageError(pendingSave)};
+const keep=()=>{save.stars=stars;save.won=[...won];save.found=[...found];save.sound=soundOn;try{localStorage.setItem(KEY,JSON.stringify(save));pendingSave=false}catch{pendingSave=true}storageError(pendingSave)};
 addEventListener('pagehide',()=>{if(pendingSave)keep()});
 const found=new Set(Array.isArray(save.found)?save.found:[]);
-let hat=found.has(save.hat)?save.hat:'';
 /* deals every item once, in a random order, before any comes round again */
 const bagOf=l=>{let b=[],p;return ok=>{for(let i=0;i<l.length*2;i++){if(!b.length)b=[...l].sort(()=>Math.random()-.5);const k=b.pop();if((k!==p||l.length<2)&&(!ok||ok(k)))return p=k}return l[0]}};
 const shots=[],bits=[],foam=[],flies=[];
@@ -185,7 +184,7 @@ const snd={throw:()=>tone(300,760,.16,.09),splat(){const n=performance.now(),q=n
 /* The narrator: every line is a recording in a voice file. The file starts with a list of where each line is,
    keyed by its plain words. */
 const voiceKey=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/ +/g,' ').trim();
-let leaving=false,turn=0,voice=null,voiceReady=null,voiceGone=false,speaking=null;const spoken=new Map();
+let turn=0,voice=null,voiceReady=null,voiceGone=false,speaking=null;const spoken=new Map();
 let lastVoiceTry=0;
 function loadVoice(){lastVoiceTry=performance.now();const n='voice-uk-1.bin';voiceGone=false;
  return voiceReady=(async()=>{for(const wait of[0,1500,6000])try{if(wait)await new Promise(ok=>setTimeout(ok,wait));const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);const q=await fetch(n,{signal:controller.signal,cache:'no-cache'});if(!q.ok)throw 0;const b=await q.arrayBuffer(),k=new DataView(b).getUint32(0,true);clearTimeout(timer);const list=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,k)));if(b.byteLength!==691262||Object.keys(list).length!==99)throw 0;voice={b,at:4+k,list};return}catch{}voiceGone=true})()}
@@ -199,7 +198,7 @@ function finish(item){
  clearTimeout(deadline);line=speaking=null;
  while(waiting.length){
   const next=waiting.shift();
-  if(next.scene===scene&&performance.now()-next.at<5000){playLine(next);break}
+  if(next.scene===scene&&(next.priority>=3||performance.now()-next.at<5000)){playLine(next);break}
  }
 }
 function say(t,priority=bed?5:1){
@@ -209,7 +208,7 @@ function say(t,priority=bed?5:1){
   if(priority===1)return;
   if(priority>line.priority&&line.priority<=2)hush();
   else{
-   if(priority===5)waiting=waiting.filter(v=>v.priority!==5);
+
    if(waiting.length<4)waiting.push(item);
    waiting.sort((a,b)=>b.priority-a.priority);return
   }
@@ -218,10 +217,11 @@ function say(t,priority=bed?5:1){
 }
 async function playLine(item){
  const {t}=item;line=item;const me=++turn;
- deadline=setTimeout(()=>{if(line===item){speaking?.stop();finish(item)}},7000);
+ const timeout=ms=>{clearTimeout(deadline);deadline=setTimeout(()=>{if(line===item){speaking?.stop();finish(item)}},ms)};timeout(13000);
  if(voiceGone&&navigator.onLine&&item.priority===5&&performance.now()-lastVoiceTry>30000)loadVoice();
- if(!voice&&!voiceGone)await waitFor(voiceReady,item.priority>=3?4000:1200);
+ if(!voice&&!voiceGone)await waitFor(voiceReady,item.priority>=3?11000:1200);
  if(me!==turn||line!==item)return;
+ timeout(7000);
  if(!voice){
   if(voiceGone)try{
    const v=speechSynthesis.getVoices().find(v=>v.localService&&/^en[-_]GB/i.test(v.lang));
@@ -304,18 +304,28 @@ const NAMES={choc:'chocolate',jam:'sticky jam',pea:'squishy peas',bis:'crunchy b
 function layout(force){
  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h||(force!==true&&w===W&&h===H))return;
  let kept=null;const old=teeth,oD=D,oW=W,oH=H;if(W&&(fresh||dirt||wasDirty)&&force!==true){kept=mk();kept.width=mu.width;kept.height=mu.height;kept.getContext('2d').drawImage(mu,0,0)}
- const pending=queue.map(t=>old.indexOf(t)),targetIndex=auto?old.indexOf(auto.o):-1;
+ const pending=queue.slice(),target=auto?.o;
  releaseBrush();
  W=w;H=h;D=Math.min(2,devicePixelRatio||1);
  for(const c of[cv,bg,mu]){c.width=W*D;c.height=H*D}for(const c of[g,bx,mx])c.setTransform(D,0,0,D,0,0);
  sm.width=Math.ceil(W/6);sm.height=Math.ceil(H/6);shape();
  sx.save();sx.scale(1/6,1/6);sx.fill(teethPath);sx.restore();scan((t,q)=>t.area=Math.max(q,255));
  drawBg(bx);
- queue.splice(0,queue.length,...pending.map(i=>teeth[i]).filter(Boolean));
- if(auto){if(teeth[targetIndex])auto.o=teeth[targetIndex];else auto=null}
- 
- if(kept){mx.save();mx.clip(teethPath);for(const up of[true,false]){const a=old.filter(t=>t.up===up),b=teeth.filter(t=>t.up===up);b.forEach((t,j)=>{const o=a[Math.floor(j*a.length/b.length)];
-  mx.drawImage(kept,o.x*oD,o.y*oD,o.w*oD,o.h*oD,t.x,t.y,t.w,t.h);t.v=o.v;t.dirty=o.dirty;t.brushed=o.brushed})}mx.restore()}
+ const mapped=new Map();
+ for(const up of[true,false]){
+  const a=old.filter(t=>t.up===up),b=teeth.filter(t=>t.up===up);
+  a.forEach((o,j)=>mapped.set(o,b[Math.floor((j+.5)*b.length/a.length)]))
+ }
+ queue.splice(0,queue.length,...pending.map(t=>mapped.get(t)).filter(Boolean));
+ if(auto){if(mapped.has(target))auto.o=mapped.get(target);else auto=null}
+ if(kept){
+  mx.save();mx.clip(teethPath);
+  for(const [o,t] of mapped){
+   mx.drawImage(kept,o.x*oD,o.y*oD,o.w*oD,o.h*oD,t.x,t.y,t.w,t.h);
+   t.v=Math.max(t.v,o.v);t.dirty||=o.dirty;t.brushed||=o.brushed
+  }
+  mx.restore()
+ }
  if(oW)for(const f of foam){f.x*=W/oW;f.y*=H/oH}for(const q of shots){q.t=1;const t=teeth[Math.random()*teeth.length|0];q.x=t.x+t.w/2;q.y=t.y+t.h/2}
  if(brush.id===null){brush.x=brush.px=W*.5;brush.y=brush.py=M.y+M.h*.5}
  fresh=true;checkIn=0}
@@ -376,7 +386,7 @@ function press(el,fn){el.addEventListener('pointerdown',fn);el.addEventListener(
 press($('#paste'),()=>{touched();brush.paste=1;if(!calm)sparkleAt(brush.x,brush.y);brush.col=PASTE[flavour++%3];snd.squirt();for(let i=0;i<8;i++)bits.push({x:brush.x+rnd(-20,20),y:brush.y,vx:rnd(-90,90),vy:rnd(-200,-60),r:rnd(3,6),l:.5,m:.5,c:brush.col,g:600})});
 press($('#spit'),()=>{touched();$('#spit').classList.remove('hint');start('spit')});
 press($('#monkey'),()=>{touched();callMonkey()});
-$('#again').addEventListener('click',()=>{scene++;hush();auto=null;releaseBrush();touched();mx.clearRect(0,0,W,H);shots.length=foam.length=queue.length=0;cnt=0;wasDirty=false;treat=false;party=null;mon=null;brush.paste=0;teeth.forEach(t=>{t.v=0;t.dirty=t.brushed=false;t.glow=.8});dirt=0;fresh=true;sinceWin=0;$('#spit').classList.remove('hint');tone(700,180,.5,.2);hiss(1600,.5,.25);giggle=.8});
+$('#again').addEventListener('click',()=>{scene++;hush();auto=act=gift=face=null;trick=shake=hop=happy=wince=0;bits.length=flies.length=0;brush.fly=0;for(const k in tally)tally[k]=0;lastFace=-9;releaseBrush();touched();mx.clearRect(0,0,W,H);shots.length=foam.length=queue.length=0;cnt=0;wasDirty=false;treat=false;party=null;mon=null;brush.paste=0;teeth.forEach(t=>{t.v=0;t.dirty=t.brushed=false;t.glow=.8});dirt=0;fresh=true;sinceWin=0;$('#spit').classList.remove('hint');tone(700,180,.5,.2);hiss(1600,.5,.25);giggle=.8});
 $('#sound').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.setAttribute('aria-pressed',soundOn);if(master)master.gain.value=soundOn?.55:0;if(!soundOn)hush();keep()});
 
 /* ---------- full screen: hides everything around the game where the browser allows it ---------- */
@@ -388,21 +398,7 @@ for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventLis
 /* ---------- brush: any touch on the picture brings it to the finger ---------- */
 const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 const fingers=new Map();
-let scene=0,hatTime=0,trick=0,nextTrick=0;
-function playHat(){
- if(hatTime>.85)return;
- hatTime=1.25;const x=W/2,y=hatY();
- switch(hat){
- case 'sock':cloud(x,y,'#bbde68',calm?2:8);snd.toot();break;
- case 'fish':snd.boing();break;
- case 'duck':tone(650,1150,.13,.15,'triangle');tone(1150,530,.23,.14,'triangle',.1);break;
- case 'spoon':snd.note(4);snd.note(6);break;
- case 'pants':snd.rasp();break;
- case 'boot':spray(x,y,calm?4:22,'#93e8ff');hiss(1700,.25,.16);break;
- case 'carrot':face={m:'love',t:1.1};if(cur.n==='Bunny'){trick=1.7;cur.say()}else snd.pop();break;
- case 'crown':sparkleAt(x,y);if(!calm){sparkleAt(x-H*.09,y);sparkleAt(x+H*.09,y)}snd.tune([12,16,19],.12);break
- }
-}
+let scene=0,trick=0,nextTrick=0;
 function characterTrick(){
  if(bed||picking||asleep||act||gift||trick>0)return;
  nextTrick=time+rnd(16,24);trick=1.7;
@@ -440,18 +436,20 @@ addEventListener('blur',releaseBrush);
 document.addEventListener('visibilitychange',()=>{releaseBrush();last=performance.now();if(document.hidden)pauseLine()});
 
 function follow(id){const f=fingers.get(id);brush.id=id;brush.fx=f.x;brush.fy=f.y;brush.ox=brush.x-f.x;brush.oy=brush.y-f.y;f.t=performance.now();brush.used=true}
-cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e),old=fingers.get(brush.id);fingers.set(e.pointerId,{x,y,t:performance.now(),t0:performance.now(),d:0});touched();try{cv.setPointerCapture(e.pointerId)}catch{}
+cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e),old=fingers.get(brush.id);const broad=e.pointerType==='touch'&&Math.min(e.width,e.height)>=48;
+ if(broad&&old&&!old.broad)return;
+ fingers.set(e.pointerId,{x,y,broad,t:performance.now(),t0:performance.now(),d:0});touched();try{cv.setPointerCapture(e.pointerId)}catch{}
  if(bed){fingers.delete(e.pointerId);sparkleAt(x,y);return}
- if(hat&&Math.abs(x-W/2)<Math.max(24,H*.108)&&Math.abs(y-hatY())<Math.max(24,H*.09)){fingers.get(e.pointerId).hatTap=true;return}
  if(hitMonkey(x,y)){fingers.delete(e.pointerId);return}
  const tooth=toothAt(x,y);if(tooth&&tooth.v<.03)playTooth(tooth);
- if(y<M.y-H*.03){poke(x,y);if(old)return}
- if(!old)follow(e.pointerId)});
+ if(y<M.y-H*.03){poke(x,y)}
+ if(!old||old.broad&&!broad)follow(e.pointerId)});
 cv.addEventListener('pointermove',e=>{const f=fingers.get(e.pointerId);if(!f)return;const[x,y]=pos(e),d=Math.hypot(x-f.x,y-f.y);if(d<1.5)return;f.x=x;f.y=y;f.d+=d;
+ if(f.broad&&e.pointerId!==brush.id)return;
  if(f.d>14)auto=null;
  if(e.pointerId===brush.id){f.t=performance.now();brush.fx=x;brush.fy=y}
  else{const o=fingers.get(brush.id);if(f.d>14&&(!o||performance.now()-o.t>150))follow(e.pointerId)}});
-for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,e=>{const f=fingers.get(e.pointerId);if(f&&n==='pointerup'&&f.d<14&&performance.now()-f.t0<380){if(f.hatTap)playHat();else tapped(f.x,f.y)}fingers.delete(e.pointerId);if(e.pointerId===brush.id){brush.id=null;const k=[...fingers.keys()].reverse().find(id=>fingers.get(id).d>14);if(k!==undefined)follow(k)}});
+for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,e=>{const f=fingers.get(e.pointerId);if(f&&(!f.broad||e.pointerId===brush.id)&&n==='pointerup'&&f.d<14&&performance.now()-f.t0<380){tapped(f.x,f.y)}fingers.delete(e.pointerId);if(e.pointerId===brush.id){brush.id=null;const k=[...fingers.keys()].reverse().find(id=>!fingers.get(id).broad&&fingers.get(id).d>14);if(k!==undefined)follow(k)}});
 function touched(){quiet=0;if(asleep&&!bed){asleep=false;snd.boing();wince=0;giggle=.6}}
 function toothAt(x,y){return teeth.find(t=>x>t.x-2&&x<t.x+t.w+2&&y>t.y-4&&y<t.y+t.h+4)}
 function playTooth(t){snd.note(teeth.indexOf(t));t.glow=.7;t.bop=1;bits.push({sh:'note',x:t.x+t.w/2,y:t.y+t.h*.4,vx:rnd(-30,30),vy:-110,r:tw*.2,l:.9,m:.9,c:'#ffd23f',g:0,s:2})}
@@ -549,7 +547,7 @@ function drawMouth(){const a=act;if(!a)return;const cx=W/2,cy=M.y+M.h*.5;
 /* ---------- treasures they spit out ---------- */
 const GIFTS=giftKeys,SAY={sock:'A smelly sock!',fish:'A fish!',duck:'A rubber duck for the bath!',spoon:'A spoon!',pants:'Pants!',boot:'A welly boot!',carrot:'A carrot!',crown:'A crown!'};
 const nextGift=bagOf(GIFTS);
-function drawGift(c,k,shadow){const F=(col,fn)=>{c.fillStyle=shadow||col;c.beginPath();fn();c.fill()},E=(col,x,y,a,b,q=0)=>F(col,()=>c.ellipse(x,y,a,b,q,0,TAU)),R_=(col,x,y,w,h,q)=>F(col,()=>c.roundRect(x,y,w,h,q)),L=(col,...p)=>F(col,()=>{p.forEach((v,i)=>c[i?'lineTo':'moveTo'](...v));c.closePath()});
+function drawGift(c,k){const F=(col,fn)=>{c.fillStyle=col;c.beginPath();fn();c.fill()},E=(col,x,y,a,b,q=0)=>F(col,()=>c.ellipse(x,y,a,b,q,0,TAU)),R_=(col,x,y,w,h,q)=>F(col,()=>c.roundRect(x,y,w,h,q)),L=(col,...p)=>F(col,()=>{p.forEach((v,i)=>c[i?'lineTo':'moveTo'](...v));c.closePath()});
  if(k==='sock'){R_('#ff5c93',-22,-44,30,60,8);R_('#ff5c93',-22,-4,62,32,16);R_('#fff',-24,-46,34,13,5);R_('#ffd23f',-22,-26,30,8,0);R_('#ffd23f',-22,-10,30,8,0);E('#7fd4ff',32,12,9,15)}
  if(k==='fish'){L('#ff8a2f',[20,0],[46,-22],[46,22]);E('#ff8a2f',-6,0,36,23);L('#ffb35c',[-14,-20],[6,-38],[14,-18]);E('#fff',-24,-6,8,8);E('#10232f',-25,-6,4,4);E('#ffb35c',4,2,10,14)}
  if(k==='duck'){E('#ffd23f',4,18,38,24);E('#ffd23f',-14,-16,21,20);L('#ff8a2f',[-32,-18],[-50,-10],[-32,-6]);E('#10232f',-20,-20,4,4);E('#f2b705',14,14,18,12,-.3);L('#ffd23f',[34,12],[50,-8],[42,24])}
@@ -558,25 +556,10 @@ function drawGift(c,k,shadow){const F=(col,fn)=>{c.fillStyle=shadow||col;c.begin
  if(k==='boot'){R_('#e4263f',-26,-46,34,66,8);R_('#e4263f',-26,2,66,30,14);R_('#8f1638',-28,26,70,11,5);R_('#ffd23f',-28,-46,38,11,4)}
  if(k==='carrot'){L('#3f9b2a',[-4,-20],[-18,-50],[0,-34],[4,-54],[10,-32],[26,-46],[10,-18]);F('#ff8a2f',()=>{c.moveTo(-20,-18);c.quadraticCurveTo(0,-30,20,-18);c.quadraticCurveTo(14,26,0,48);c.quadraticCurveTo(-14,26,-20,-18)});R_('#d9691a',-14,-4,14,4,2);R_('#d9691a',2,10,10,4,2)}
  if(k==='crown'){L('#ffc21a',[-40,28],[-46,-24],[-20,2],[0,-38],[20,2],[46,-24],[40,28]);R_('#e79f12',-40,18,80,13,4);E('#e4263f',0,24,6,5);E('#7fd4ff',-24,24,5,4);E('#7fd4ff',24,24,5,4);E('#ff5c93',0,-38,6,6)}}
-const HAT=.0024,hatY=()=>H*.078;
-function drawHat(c,t){
- if(!hat)return;
- const live=c===g&&!bed,u=live&&!calm&&act?.k==='sneeze'?Math.sin(ease(t,.85,1.45)*Math.PI):0;
- const q=H*HAT*(live||c===g?1:1.3),p=live?1-hatTime/1.25:1,a=hatTime>0&&live?Math.sin(p*Math.PI):0;
- const drop=hat==='pants'?a*(calm?.04:.075)*H:0;
- c.save();c.translate(W/2,(c===g?hatY():H*.09)-u*H*.32+drop);
- if(!calm){
-  if(a&&hat==='fish')c.rotate(a*Math.sin(p*19)*.95);
-  else if(a&&hat==='spoon')c.rotate(a*Math.sin(p*17)*.6);
-  else c.rotate((giggle>0||happy>0)&&live?Math.sin(time*14)*.13:u*TAU)
- }
- const stretch=hat==='pants'?1+a*Math.min(1.48,W/H*1.6):1+a*.12;
- c.scale(q*stretch,q*(hat==='duck'?1-a*.28:1));drawGift(c,hat);c.restore()
-}
-function runGift(dt){if(!gift)return;const q=gift;q.t+=dt;if(!q.s){q.s=1;setTimeout(()=>{if(gift===q){say(SAY[q.k],4);snd.tune([12,19,24],.1)}},450)}
- const e=ease(q.t,0,.35),z=ease(q.t,2.1,2.6),big=H*.0034*(.1+.9*e),S_=big+(H*HAT-big)*z,y=M.y+M.h*.45,fy=y+(hatY()-y)*z-Math.sin(z*Math.PI)*H*.06;g.save();g.translate(W/2,fy);if(z===0){g.globalAlpha=.9;g.fillStyle='#fff3b8';for(let i=0;i<10;i++){g.rotate(TAU/10);g.beginPath();g.moveTo(0,0);g.lineTo(-H*.035*e,-H*.27*e);g.lineTo(H*.035*e,-H*.27*e);g.fill()}g.globalAlpha=1}g.rotate((Math.sin(q.t*7)*.18+(1-e)*5)*(1-z)+z*TAU);g.scale(S_,S_);drawGift(g,q.k);g.restore();
- if(q.t>2.6){gift=null;hat=q.k;keep();snd.boing();hop=1;giggle=1.2;say(hatName(hat),4);for(let i=0;i<10;i++)bits.push({star:1,x:W/2,y:hatY(),vx:rnd(-190,190),vy:rnd(-150,90),r:rnd(7,14),l:.9,m:.9,c:'#ffd23f',g:200,s:4})}}
-const hatName=k=>k[0].toUpperCase()+k.slice(1)+' hat!';
+function runGift(dt){if(!gift)return;const q=gift;q.t+=dt;if(!q.s&&q.t>=.45){q.s=1;say(SAY[q.k],4);snd.tune([12,19,24],.1)}
+ const e=ease(q.t,0,.35),z=ease(q.t,2.1,2.6),big=H*.0034*(.1+.9*e),S_=big*(1-z),y=M.y+M.h*.45;g.save();g.translate(W/2,y);if(z===0){g.globalAlpha=.9;g.fillStyle='#fff3b8';for(let i=0;i<10;i++){g.rotate(TAU/10);g.beginPath();g.moveTo(0,0);g.lineTo(-H*.035*e,-H*.27*e);g.lineTo(H*.035*e,-H*.27*e);g.fill()}g.globalAlpha=1}if(!calm)g.rotate((Math.sin(q.t*7)*.18+(1-e)*5)*(1-z));g.scale(S_,S_);drawGift(g,q.k);g.restore();
+ if(q.t>2.6){gift=null;snd.pop();for(let i=0;i<(calm?4:10);i++)bits.push({star:1,x:W/2,y,vx:rnd(-190,190),vy:rnd(-150,90),r:rnd(7,14),l:.9,m:.9,c:'#ffd23f',g:200,s:4})}}
+
 
 /* ---------- the monkey ---------- */
 function callMonkey(n){if(mon||bed||picking)return;mon={t:0,s:Math.random()<.5?-1:1,n:n||3,gone:0,next:.7};snd.monkey();say('Ooh ooh ah ah!')}
@@ -673,13 +656,13 @@ function frame(ts){requestAnimationFrame(frame);if(!W||picking||document.hidden)
  const real=Math.max(0,(ts-last)/1000||.016),dt=Math.min(.05,real);last=ts;time+=dt;quiet+=Math.min(.5,real);
  if(bed)runBed(Math.min(.5,real));scrub(dt);countTeeth(dt);checkIn-=dt;if(checkIn<=0){checkIn=.2;if(fresh||shots.length){fresh=false;check()}}
  happy-=dt;giggle-=dt;wince-=dt;shake*=Math.exp(-dt*9.7);hop=Math.max(0,hop-dt*4);if(brush.fly)brush.fly=Math.max(0,brush.fly-dt*1.6);if(face&&(face.t-=dt)<0)face=null;
- hatTime=Math.max(0,hatTime-dt);trick=Math.max(0,trick-dt);
+ trick=Math.max(0,trick-dt);
  if(!bed&&!asleep){if(time>nextTrick&&quiet<8&&!party&&!mon)characterTrick();if(quiet>28)asleep=true;
   if(quiet<9&&!act&&!gift&&!party&&(surprise-=dt)<0){surprise=rnd(13,24);const inMouth=brush.id!==null&&brush.y>M.y;start(cur.bag(k=>(k!=='chomp'||inMouth)&&(k!=='lick'||dirt>.05)))}
   if(sinceWin>=0&&(sinceWin+=dt)>9){sinceWin=-1;if(quiet<25)callMonkey(2)}}
  g.save();g.drawImage(bg,0,0,W,H);if(shake>.3&&!calm)g.translate(rnd(-shake,shake),rnd(-shake,shake));
  if(hop>0&&!calm)g.translate(0,-Math.sin(Math.min(1,hop)*Math.PI)*H*.018);
- blink-=dt;if(blink<-.13)blink=rnd(2,5);{const sn=act&&act.k==='sneeze'&&act.t<1.1,m=act&&act.k==='spit'&&act.t<.9&&!bed?'yuck':face&&face.m==='bleh'?'yuck':face?face.m:'';eyes(g,!asleep&&(happy>0||giggle>0),asleep||sn||blink<0||wince>.22,bed?0:clamp(dirt*1.8,0,1),act&&act.k==='toot'&&act.t<.7?W:gift?W/2:brush.x,act&&act.k==='toot'?H*2:brush.y,asleep||sn?'':m);drawTrick();if(!(gift&&gift.t>2.1))drawHat(g,act?act.t:0)}g.drawImage(mu,0,0,W,H);
+ blink-=dt;if(blink<-.13)blink=rnd(2,5);{const sn=act&&act.k==='sneeze'&&act.t<1.1,m=act&&act.k==='spit'&&act.t<.9&&!bed?'yuck':face&&face.m==='bleh'?'yuck':face?face.m:'';eyes(g,!asleep&&(happy>0||giggle>0),asleep||sn||blink<0||wince>.22,bed?0:clamp(dirt*1.8,0,1),act&&act.k==='toot'&&act.t<.7?W:gift?W/2:brush.x,act&&act.k==='toot'?H*2:brush.y,asleep||sn?'':m);drawTrick();}g.drawImage(mu,0,0,W,H);
  for(const t of teeth)if(t.glow>0){t.glow-=dt*1.6;g.globalAlpha=clamp(t.glow,0,1)*.75;g.strokeStyle='#ffd23f';g.lineWidth=6;g.beginPath();toothPath(g,t);g.stroke();g.globalAlpha=1}
  for(let i=foam.length;i--;){const f=foam[i];f.a=Math.min(1,f.a+dt*7);f.l-=dt;if(f.l<0){foam.splice(i,1);if(Math.random()<.4)snd.pop();continue}
   const r=f.r*f.a*(1+Math.sin(time*3+f.x)*.05);ell(g,f.x,f.y,r,r,f.c);ell(g,f.x-r*.06,f.y-r*.08,r*.88,r*.88,'#ffffffdd');ell(g,f.x-r*.35,f.y-r*.4,r*.22,r*.18,'#fff')}
@@ -703,7 +686,7 @@ function portraits(){if(!picking)return;const was=[W,H,M,teeth,teethPath,tw,cur]
  [W,H,M,teeth,teethPath,tw,cur]=was;}
 function setNight(v){night=v;pick.classList.toggle('night',v);moon.setAttribute('aria-pressed',v);$('#pick h2').textContent=v?'Bedtime! Who’s brushing with you?':'Whose teeth shall we brush?';portraits()}
 press(moon,()=>{setNight(!night);if(night){snd.tune([12,9,7,4],.16,'sine');hush();say('Bedtime brushing!',5)}else snd.boing()});
-function openPick(){scene++;trick=hatTime=0;releaseBrush();if(bed){stopBed();started=false}if(gift){hat=gift.k;keep()}act=gift=mon=auto=party=face=null;asleep=false;shots.length=0;sinceWin=-1;hush();picking=true;brush.id=null;fingers.clear();if(scrubG)scrubG.gain.value=0;$('#swap').classList.remove('hint');pick.hidden=false;bars.forEach(b=>b.inert=true);setNight(false);
+function openPick(){scene++;trick=0;releaseBrush();if(bed){stopBed();started=false}act=gift=mon=auto=party=face=null;asleep=false;shots.length=0;sinceWin=-1;hush();picking=true;brush.id=null;fingers.clear();if(scrubG)scrubG.gain.value=0;$('#swap').classList.remove('hint');pick.hidden=false;bars.forEach(b=>b.inert=true);setNight(false);
 }
 function choose(i){if(!picking||pick.inert)return;if(!night||line?.priority!==5)hush();const same=started&&!night&&cur===CH[i];cur=CH[i];picking=false;pick.hidden=true;bars.forEach(b=>b.inert=false);quiet=0;nextTrick=time+rnd(5,9);surprise=rnd(10,16);
  if(same){layout();if(treat)$('#spit').classList.add('hint');if(!teeth.some(t=>t.dirty))sinceWin=0;giggle=1.1;cur.say();return}
@@ -747,7 +730,7 @@ $('#swap').addEventListener('click',()=>{const b=$('#swap'),n=performance.now();
 if('serviceWorker'in navigator&&self===top&&(location.hostname.endsWith('github.io')||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const ro=new ResizeObserver(()=>layout());ro.observe(stage);const ro2=new ResizeObserver(portraits);ro2.observe(who);layout();$('#n').textContent=stars;$('#sound').setAttribute('aria-pressed',soundOn);openPick();
 requestAnimationFrame(frame);
- addEventListener('pagehide',()=>{leaving=true;pauseLine();leaving=false;ac?.suspend().catch(()=>{})});
+ addEventListener('pagehide',()=>{pauseLine();ac?.suspend().catch(()=>{})});
  requestAnimationFrame(()=>{
   if(failed||!who.querySelector('canvas')?.width)return;
   clearInterval(watch);removeEventListener('error',problem);panel.remove()
