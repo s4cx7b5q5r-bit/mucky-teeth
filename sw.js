@@ -1,25 +1,53 @@
 const NAME='mucky-teeth-main-v2',VOICE='voice-uk-1.bin';
-addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(async c=>{await c.addAll(['./','icon.png'].map(path=>new Request(path,{cache:'reload'})));if(!await c.match(VOICE))await c.add(VOICE).catch(()=>{})}).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(Promise.all([clients.claim(),caches.delete('mucky-teeth-comparison-v1'),caches.delete('mucky-teeth-1')])));
+const local=path=>new URL(path,self.registration.scope).href;
+async function valid(r,path){
+ if(!r?.ok||r.status!==200)return false;
+ if(path===VOICE){
+  const bytes=await r.clone().arrayBuffer();
+  if(bytes.byteLength!==691262)return false;
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')==='08f03c094ab6b74368b54a803a15754940cbdf774a48e9d1a561164441cca584'
+ }
+ if(path==='./'){
+  const html=await r.clone().text();
+  return html.includes('id="ver"')&&html.includes('</html>')&&html.includes('Mucky Teeth')
+ }
+ return true
+}
+async function download(c,path){
+ const control=new AbortController(),timer=setTimeout(()=>control.abort(),12000);
+ try{
+  const r=await fetch(local(path),{cache:'reload',signal:control.signal});
+  if(!await valid(r,path))throw Error('Incomplete download');
+  await c.put(local(path),r.clone()).catch(()=>{});
+  return r
+ }finally{clearTimeout(timer)}
+}
+async function get(c,path){
+ const old=await c.match(local(path));
+ if(old&&await valid(old,path))return old;
+ return download(c,path)
+}
+addEventListener('install',e=>e.waitUntil((async()=>{
+ const c=await caches.open(NAME);
+ await Promise.all([get(c,VOICE).catch(()=>{}),get(c,'baloo.woff').catch(()=>{}),get(c,'icon.png'),download(c,'./')]);
+ await self.skipWaiting()
+})()));
+addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 addEventListener('fetch',e=>{
- const u=new URL(e.request.url),font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname),
-  voice=/voice-\w+-\d+\.bin$/.test(u.pathname);
- if(e.request.method!=='GET'||(!font&&u.origin!==location.origin))return;
- // A requested refresh goes straight to the internet.
- if(u.searchParams.has('fresh'))return;
- // The narrator file never changes under the same name, so the saved copy is always right.
- e.respondWith(font||voice?savedFirst(e.request):newestFirst(e.request));
+ const q=e.request,u=new URL(q.url);
+ if(q.method!=='GET'||!u.href.startsWith(self.registration.scope)||u.searchParams.has('fresh'))return;
+ if(q.mode==='navigate'&&[local('./'),local('index.html')].includes(u.origin+u.pathname)){
+  const task=caches.open(NAME).then(async c=>{
+   const old=await c.match(local('./'));
+   if(u.searchParams.has('verified')&&old)return {response:old};
+   const live=download(c,'./');
+   if(!old)return {response:await live};
+   const done=live.catch(()=>old);
+   return {response:Promise.race([done,new Promise(ok=>setTimeout(()=>ok(old),4000))]),done}
+  });
+  e.waitUntil(task.then(t=>t.done).catch(()=>{}));e.respondWith(task.then(t=>t.response));return
+ }
+ const path=[VOICE,'icon.png','baloo.woff'].find(p=>local(p)===u.href);
+ if(path)e.respondWith(caches.open(NAME).then(c=>get(c,path)))
 });
-async function savedFirst(q){
- const c=await caches.open(NAME),old=await c.match(q);if(old)return old;
- const r=await fetch(q);if(r.ok||r.type==='opaque')c.put(q,r.clone());return r;
-}
-/* newest version if it arrives within four seconds, otherwise the saved copy */
-async function newestFirst(q){
- const c=await caches.open(NAME),key=q.mode==='navigate'?'./':q,old=await c.match(key);
- const live=fetch(q.mode==='navigate'?q.url:q,{cache:'no-cache'}).then(async r=>{if(r.ok)await c.put(key,r.clone());return r});
- if(!old)return live;
- live.catch(()=>{});
- const r=await Promise.race([live.catch(()=>null),new Promise(f=>setTimeout(f,4000,null))]);
- return r&&r.ok?r:old;
-}
